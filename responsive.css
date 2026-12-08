@@ -1,0 +1,172 @@
+/* ============================================================
+   CampusTrack - Responsive Overrides
+   ============================================================ */
+
+/* ── Tablet (≤1024px) ─────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .charts-grid { grid-template-columns: 1fr; }
+  .main-content { margin-left: 72px; }
+  .sidebar { width: 72px; }
+  .sidebar .sidebar-brand-text,
+  .sidebar .sidebar-item-label,
+  .sidebar .sidebar-item-badge,
+  .sidebar .sidebar-section,
+  .sidebar .sidebar-user-info { opacity: 0; width: 0; overflow: hidden; }
+  .sidebar .sidebar-item { justify-content: center; padding-left: 0; padding-right: 0; margin: 2px 8px; }
+  .auth-brand-panel { padding: 2rem; }
+}
+
+/* ── Mobile (≤768px) ──────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* Sidebar becomes an off-canvas drawer */
+  .sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform var(--transition-slow);
+  }
+  .sidebar.mobile-open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-xl);
+  }
+  .sidebar .sidebar-brand-text,
+  .sidebar .sidebar-item-label,
+  .sidebar .sidebar-item-badge,
+  .sidebar .sidebar-section,
+  .sidebar .sidebar-user-info { opacity: 1; width: auto; overflow: visible; }
+  .sidebar .sidebar-item { justify-content: flex-start; padding-left: 1rem; padding-right: 1rem; margin: 2px 0.5rem; }
+  .sidebar .sidebar-toggle { display: none; }
+
+  /* Overlay for mobile drawer */
+  .sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.5);
+    z-index: calc(var(--z-sidebar) - 1);
+    display: none;
+  }
+  .sidebar-overlay.show { display: block; }
+
+  /* Main content full width */
+  .main-content, .main-content.sidebar-collapsed { margin-left: 0; }
+  .navbar-mobile-toggle { display: flex; }
+
+  /* Page padding */
+  .page-body { padding: 1rem; }
+
+  /* Tables scroll horizontally */
+  .table-responsive { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .data-table td, .data-table th { white-space: nowrap; }
+
+  /* Stats */
+  .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .stat-card { padding: 1rem; }
+  .stat-value { font-size: var(--font-size-xl); }
+
+  /* Charts */
+  .charts-grid { grid-template-columns: 1fr; }
+  .chart-container { height: 220px; }
+
+  /* Page header stacks */
+  .page-header { flex-direction: column; align-items: stretch; }
+  .page-header-actions { width: 100%; justify-content: flex-end; }
+
+  /* Filter row wraps */
+  .filter-row { flex-direction: column; gap: 0.5rem; }
+  .filter-group { max-width: 100%; }
+
+  /* Timetable */
+  .timetable-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Modal full screen on small devices */
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal {
+    max-width: 100%;
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+    max-height: 90vh;
+    animation: slideUp 0.25s ease;
+  }
+  .modal.modal-sm, .modal.modal-lg, .modal.modal-xl { max-width: 100%; }
+
+  /* Quick actions */
+  .quick-actions { grid-template-columns: repeat(2, 1fr); }
+
+  /* Auth */
+  .auth-brand-panel { display: none; }
+  .auth-form-panel { width: 100%; padding: 2rem 1.25rem; }
+
+  /* Attendance selector wrap */
+  .attendance-selector label { padding: 4px 4px; font-size: 0.65rem; }
+
+  /* Toast smaller on mobile */
+  .toast-container { top: 1rem; right: 1rem; left: 1rem; }
+  .toast { min-width: auto; max-width: 100%; }
+
+  /* Navbar */
+  .navbar { padding: 0 1rem; }
+  .user-menu-name { display: none; }
+  .navbar-breadcrumb { font-size: var(--font-size-xs); }
+
+  /* Notification dropdown */
+  .notification-dropdown { right: -60px; width: 320px; }
+
+  /* Grid utilities */
+  .grid-cols-2, .grid-cols-3, .grid-cols-4 { grid-template-columns: 1fr; }
+
+  /* Calendar */
+  .calendar-day { min-height: 48px; padding: 4px; }
+
+  /* Info row */
+  .info-row { flex-direction: column; gap: 0.75rem; }
+
+  /* Section stats  */
+  .section-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+
+  /* Table header */
+  .table-header { flex-direction: column; align-items: stretch; }
+  .search-bar { max-width: 100%; }
+
+  /* Table footer */
+  .table-footer { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  .pagination { justify-content: center; }
+
+  /* Steps */
+  .step-label { display: none; }
+}
+
+/* ── Small mobile (≤480px) ────────────────────────────────── */
+@media (max-width: 480px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .quick-actions { grid-template-columns: repeat(2, 1fr); }
+  h1.page-title { font-size: var(--font-size-xl); }
+  .chart-container { height: 200px; }
+  .auth-form-panel { padding: 1.5rem 1rem; }
+}
+
+/* ── Print Styles ─────────────────────────────────────────── */
+@media print {
+  .sidebar, .navbar, .toast-container, .modal-backdrop, 
+  .btn:not(.btn-print), .pagination, .filter-row, 
+  .page-header-actions, .actions, .bulk-action-bar { display: none !important; }
+  
+  .main-content { margin-left: 0 !important; }
+  .page-body { padding: 0 !important; }
+  
+  .card, .table-wrapper, .stat-card {
+    box-shadow: none !important;
+    border: 1px solid #ddd !important;
+  }
+  
+  .data-table th { background: #f3f4f6 !important; color: #111 !important; }
+  
+  body { font-size: 12px; color: #000; background: #fff; }
+  h1, h2, h3, h4 { color: #000; }
+  
+  @page { margin: 2cm; }
+  
+  .chart-container { height: 200px; }
+  
+  .badge { border: 1px solid currentColor; }
+  
+  a { color: #000; text-decoration: none; }
+}
